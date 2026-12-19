@@ -11,6 +11,12 @@ USB Power Delivery PHY. No FUSB302 or other PD controller needed.
 > Status: working prototype. Firmware reads e-markers reliably; the desktop companion
 > app (C# / Avalonia, Windows · macOS · Linux) is in development.
 
+<p align="center">
+  <img src="hardware/images/IMG_0240.JPG" width="45%" alt="CH32X035 EVT board wired to the test socket">
+  <img src="hardware/images/IMG_0241.JPG" width="45%" alt="USB-C test socket breakout with 5.1 kΩ resistor on CC1">
+</p>
+<p align="center"><em>Prototype: CH32X035 EVT board (left) and the USB-C test socket with 5.1 kΩ on CC1 (right)</em></p>
+
 ## How it works
 
 Every USB-C cable rated for more than 3 A (60 W) or faster than USB 2.0 must contain a
@@ -22,6 +28,10 @@ USB PD *Discover Identity* request sent on **SOP'**. The tester:
 3. prints the raw answer over USB CDC, e.g.
    `EM;FF008041;1C0005AC;00000A26;17810100;A1084050`,
 4. the companion app decodes it into something human-readable.
+
+<p align="center">
+  <img src="hardware/images/IMG_0242.png" alt="Serial output: EM;NONE, then the raw answer of a 100 W cable">
+</p>
 
 ## Example results
 
