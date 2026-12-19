@@ -8,8 +8,8 @@ cables whose label doesn't match what the chip reports.
 Built on the **WCH CH32X035**, a ~0.30 € RISC-V microcontroller with a built-in
 USB Power Delivery PHY. No FUSB302 or other PD controller needed.
 
-> Status: working prototype. Firmware reads e-markers reliably; the desktop companion
-> app (C# / Avalonia, Windows · macOS · Linux) is in development.
+> Status: working prototype. The firmware reads e-markers reliably, and the
+> [companion app](companion/) (C# / Avalonia, Windows · macOS · Linux) decodes them.
 
 <p align="center">
   <img src="hardware/images/IMG_0240.JPG" width="45%" alt="CH32X035 EVT board wired to the test socket">
@@ -59,7 +59,8 @@ the board's own USB-C port to PC14. See [hardware/wiring.md](hardware/wiring.md)
 
 1. Build the hardware: [hardware/wiring.md](hardware/wiring.md)
 2. Set up Arduino IDE and flash the firmware: [docs/setup-arduino.md](docs/setup-arduino.md)
-3. Open any serial monitor at 115200 baud and plug in a cable
+3. Start the [companion app](companion/) – or open any serial monitor at 115200 baud –
+   and plug in a cable
 4. Decoding reference: [docs/emarker-format.md](docs/emarker-format.md)
 
 ## Limitations
@@ -75,7 +76,8 @@ the board's own USB-C port to PC14. See [hardware/wiring.md](hardware/wiring.md)
 
 - [x] Read e-markers with the CH32X035 PD PHY
 - [x] USB CDC output, no extra USB-serial chip
-- [ ] Cross-platform companion app (C# / Avalonia)
+- [x] Cross-platform companion app (C# / Avalonia)
+- [ ] Own USB PID from pid.codes
 - [ ] Carrier PCB and 3D-printed enclosure
 - [ ] Charger analysis (source capabilities, PPS), PD trigger
 - [ ] Power and cable-resistance measurement (INA226)
