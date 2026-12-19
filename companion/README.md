@@ -14,6 +14,12 @@ Cross-platform desktop app (C# / .NET 10, Avalonia) for the e-marker tester.
 
 Runs on Windows, macOS and Linux.
 
+## Download
+
+Ready-to-run builds for Windows, macOS and Linux are on the
+[Releases page](https://github.com/lassmachen/usb-c-emarker-tester/releases) – no .NET
+installation needed.
+
 ## Build and run
 
 Requires the [.NET 10 SDK](https://dotnet.microsoft.com/download).

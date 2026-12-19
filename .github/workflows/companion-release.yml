@@ -1,0 +1,98 @@
+name: Companion Release
+
+# Push a tag like "v1.0.0" to build the companion for all platforms
+# and publish it as a GitHub release.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet test companion/LMUSBTest.sln -c Release
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - rid: win-x64
+            name: windows-x64
+          - rid: linux-x64
+            name: linux-x64
+          - rid: osx-arm64
+            name: macos-apple-silicon
+          - rid: osx-x64
+            name: macos-intel
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Publish (${{ matrix.rid }})
+        run: >
+          dotnet publish companion/LMUSBTest/LMUSBTest.csproj
+          -c Release
+          -r ${{ matrix.rid }}
+          --self-contained true
+          -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:Version=${GITHUB_REF_NAME#v}
+          -o out/${{ matrix.name }}
+
+      - name: Package
+        run: |
+          cd out/${{ matrix.name }}
+          rm -f *.pdb
+          zip -r ../../LM-USB-C-Tester-${GITHUB_REF_NAME}-${{ matrix.name }}.zip .
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          path: LM-USB-C-Tester-*.zip
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Attach firmware
+        run: |
+          if ls firmware/release/*.hex >/dev/null 2>&1; then cp firmware/release/*.hex dist/; fi
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          generate_release_notes: true
+          body: |
+            ## Downloads
+
+            | System | File |
+            |---|---|
+            | Windows 10/11 (64-bit) | `LM-USB-C-Tester-${{ github.ref_name }}-windows-x64.zip` |
+            | macOS (Apple Silicon) | `LM-USB-C-Tester-${{ github.ref_name }}-macos-apple-silicon.zip` |
+            | macOS (Intel) | `LM-USB-C-Tester-${{ github.ref_name }}-macos-intel.zip` |
+            | Linux (x64) | `LM-USB-C-Tester-${{ github.ref_name }}-linux-x64.zip` |
+
+            Unzip and run `LMUSBTest` – no .NET installation needed.
+
+            - **Windows:** SmartScreen may warn because the app is not code-signed. Click *More info → Run anyway*.
+            - **macOS:** the app is not notarized. Right-click → *Open*, or run `xattr -dr com.apple.quarantine LMUSBTest` once.
+            - **Linux:** run `chmod +x LMUSBTest`. Your user needs access to serial ports (group `dialout` or `uucp`).
