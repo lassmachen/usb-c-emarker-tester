@@ -1,0 +1,42 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:LMUSBTest.ViewModels"
+             x:Class="LMUSBTest.Views.HistoryView"
+             x:DataType="vm:HistoryViewModel">
+    <Grid RowDefinitions="Auto,*" Margin="20,16,0,0">
+        <Grid ColumnDefinitions="*,Auto" Margin="0,0,20,12">
+            <TextBlock Text="{Binding Message}" Classes="muted" FontSize="13" TextWrapping="Wrap"
+                       VerticalAlignment="Center" Margin="0,0,12,0" />
+            <Button Grid.Column="1" Content="Als CSV exportieren" Command="{Binding ExportCommand}" />
+        </Grid>
+
+        <TextBlock Grid.Row="1" Classes="muted" TextWrapping="Wrap" TextAlignment="Center" Margin="0,40,20,0"
+                   Text="Noch keine Kabel. Jedes erkannte Kabel erscheint automatisch hier."
+                   IsVisible="{Binding !Entries.Count}" />
+
+        <ScrollViewer Grid.Row="1">
+            <ItemsControl ItemsSource="{Binding Entries}" Margin="0,0,20,12">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <VirtualizingStackPanel />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:HistoryEntryViewModel">
+                        <Border Classes="panel" Margin="0,0,0,8">
+                            <Grid ColumnDefinitions="76,*" RowDefinitions="Auto,Auto,Auto">
+                                <TextBlock Grid.RowSpan="3" Text="{Binding Power}" FontSize="20" FontWeight="SemiBold"
+                                           Foreground="{StaticResource TextStrong}" VerticalAlignment="Center" />
+                                <TextBox Grid.Column="1" Text="{Binding Name}" PlaceholderText="Name vergeben"
+                                         MaxLength="100" AutomationProperties.Name="Name des Kabels" />
+                                <TextBlock Grid.Column="1" Grid.Row="1" Text="{Binding Summary}" FontSize="13"
+                                           TextWrapping="Wrap" Margin="0,8,0,2" />
+                                <TextBlock Grid.Column="1" Grid.Row="2" Text="{Binding Time}" Classes="muted" FontSize="12" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

@@ -1,0 +1,67 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:LMUSBTest.ViewModels"
+        xmlns:v="using:LMUSBTest.Views"
+        x:Class="LMUSBTest.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Icon="/Assets/lm-usbc-tester.ico"
+        Title="LM USB-C Tester"
+        Width="480" Height="640" MinWidth="400" MinHeight="480"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource AppBackground}">
+
+    <Window.Styles>
+        <Style Selector="Ellipse.status">
+            <Setter Property="Fill" Value="{StaticResource TextStrong}" />
+        </Style>
+        <Style Selector="Ellipse.status.waiting">
+            <Setter Property="Fill" Value="{StaticResource TextMuted}" />
+        </Style>
+        <Style Selector="Ellipse.status.detected">
+            <Setter Property="Fill" Value="{StaticResource Signal}" />
+        </Style>
+        <Style Selector="Ellipse.status.unreadable">
+            <Setter Property="Fill" Value="{StaticResource Caution}" />
+        </Style>
+    </Window.Styles>
+
+    <Grid RowDefinitions="Auto,*">
+        <Grid ColumnDefinitions="Auto,*,Auto" Margin="20,16,20,8">
+            <Ellipse Classes="status" Width="10" Height="10" Margin="0,0,12,0" VerticalAlignment="Center"
+                     Classes.waiting="{Binding IsWaiting}"
+                     Classes.detected="{Binding IsDetected}"
+                     Classes.unreadable="{Binding IsUnreadable}" />
+            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                <TextBlock Text="{Binding StatusText}" FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap"
+                           Foreground="{StaticResource TextStrong}" />
+                <TextBlock Text="{Binding ConnectionText}" Classes="muted" FontSize="12" TextWrapping="Wrap"
+                           IsVisible="{Binding ConnectionText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+            </StackPanel>
+            <ComboBox Grid.Column="2" Width="136" Margin="12,0,0,0" VerticalAlignment="Center"
+                      ItemsSource="{Binding Ports}" SelectedItem="{Binding SelectedPort}"
+                      DropDownOpened="OnPortListOpened"
+                      AutomationProperties.Name="Port" ToolTip.Tip="Port des Testers" />
+        </Grid>
+
+        <TabControl Grid.Row="1" Padding="0">
+            <TabItem Header="Kabel" Margin="7,0,0,0">
+                <Panel>
+                    <StackPanel Margin="20,16" Spacing="16"
+                                IsVisible="{Binding Cable, Converter={x:Static ObjectConverters.IsNull}}">
+                        <Border Classes="port">
+                            <TextBlock Text="–" FontSize="56" Classes="muted"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <TextBlock Text="{Binding StatusHelp}" Classes="muted" TextWrapping="Wrap"
+                                   TextAlignment="Center" MaxWidth="340" LineHeight="21" />
+                    </StackPanel>
+                    <ContentControl Content="{Binding Cable}"
+                                    IsVisible="{Binding Cable, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                </Panel>
+            </TabItem>
+            <TabItem Header="Verlauf">
+                <v:HistoryView DataContext="{Binding History}" />
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>

@@ -1,0 +1,50 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="LMUSBTest.App"
+             Name="LM USB-C Tester"
+             xmlns:local="using:LMUSBTest"
+             RequestedThemeVariant="Dark">
+
+    <Application.DataTemplates>
+        <local:ViewLocator />
+    </Application.DataTemplates>
+
+    <Application.Resources>
+        <SolidColorBrush x:Key="AppBackground" Color="#14181B" />
+        <SolidColorBrush x:Key="PanelBackground" Color="#1D2327" />
+        <SolidColorBrush x:Key="Line" Color="#333C42" />
+        <SolidColorBrush x:Key="TextStrong" Color="#F1F4F3" />
+        <SolidColorBrush x:Key="TextMuted" Color="#9BA8AC" />
+        <SolidColorBrush x:Key="Signal" Color="#5FD3A6" />
+        <SolidColorBrush x:Key="Caution" Color="#F2C14E" />
+        <SolidColorBrush x:Key="CautionBackground" Color="#2B2718" />
+        <FontFamily x:Key="Mono">Cascadia Mono,Consolas,Menlo,DejaVu Sans Mono,monospace</FontFamily>
+    </Application.Resources>
+
+    <Application.Styles>
+        <Fluent2Theme />
+
+        <Style Selector="TextBlock.muted">
+            <Setter Property="Foreground" Value="{StaticResource TextMuted}" />
+        </Style>
+        <Style Selector="TextBlock.mono, SelectableTextBlock.mono">
+            <Setter Property="FontFamily" Value="{StaticResource Mono}" />
+        </Style>
+        <Style Selector="Border.panel">
+            <Setter Property="Background" Value="{StaticResource PanelBackground}" />
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="Padding" Value="14,10" />
+        </Style>
+        <!-- Umriss einer USB-C-Buchse als Rahmen der Hauptanzeige -->
+        <Style Selector="Border.port">
+            <Setter Property="Height" Value="136" />
+            <Setter Property="CornerRadius" Value="68" />
+            <Setter Property="BorderThickness" Value="3" />
+            <Setter Property="BorderBrush" Value="{StaticResource Line}" />
+            <Setter Property="Background" Value="{StaticResource PanelBackground}" />
+        </Style>
+        <Style Selector="Border.port.active">
+            <Setter Property="BorderBrush" Value="{StaticResource Signal}" />
+        </Style>
+    </Application.Styles>
+</Application>

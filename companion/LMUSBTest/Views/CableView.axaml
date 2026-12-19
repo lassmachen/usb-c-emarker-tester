@@ -1,0 +1,81 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:LMUSBTest.ViewModels"
+             x:Class="LMUSBTest.Views.CableView"
+             x:DataType="vm:CableViewModel">
+    <ScrollViewer>
+        <StackPanel Margin="20,16" Spacing="12">
+            <Border Classes="port active">
+                <TextBlock Text="{Binding Power}" FontSize="64" FontWeight="SemiBold"
+                           Foreground="{StaticResource TextStrong}"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+
+            <ItemsControl ItemsSource="{Binding Badges}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Columns="4" ColumnSpacing="8" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:LabeledValue">
+                        <Border Classes="panel" Padding="6,8">
+                            <StackPanel Spacing="2">
+                                <TextBlock Text="{Binding Value}" FontSize="13" FontWeight="SemiBold"
+                                           Foreground="{StaticResource TextStrong}"
+                                           TextAlignment="Center" TextWrapping="Wrap" />
+                                <TextBlock Text="{Binding Label}" Classes="muted" FontSize="12" TextAlignment="Center" />
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <Border Classes="panel">
+                <ItemsControl ItemsSource="{Binding Details}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:LabeledValue">
+                            <Grid ColumnDefinitions="140,*" Margin="0,4">
+                                <TextBlock Text="{Binding Label}" Classes="muted" />
+                                <SelectableTextBlock Grid.Column="1" Text="{Binding Value}" TextWrapping="Wrap"
+                                                     Foreground="{StaticResource TextStrong}" />
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Border>
+
+            <Border Classes="panel" Background="{StaticResource CautionBackground}"
+                    IsVisible="{Binding Hints.Count}">
+                <StackPanel Spacing="6">
+                    <TextBlock Text="Hinweise" FontWeight="SemiBold" Foreground="{StaticResource Caution}" />
+                    <ItemsControl ItemsSource="{Binding Hints}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="x:String">
+                                <TextBlock Text="{Binding}" TextWrapping="Wrap" FontSize="13" Margin="0,2"
+                                           Foreground="{StaticResource Caution}" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <TextBox Text="{Binding Entry.Name}" PlaceholderText="Name für dieses Kabel (optional)" MaxLength="100"
+                     AutomationProperties.Name="Name für dieses Kabel" />
+
+            <Expander Header="Rohdaten" HorizontalAlignment="Stretch">
+                <ItemsControl ItemsSource="{Binding RawData}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:LabeledValue">
+                            <Grid ColumnDefinitions="*,Auto" Margin="0,3">
+                                <TextBlock Text="{Binding Label}" Classes="muted" FontSize="13" />
+                                <SelectableTextBlock Grid.Column="1" Text="{Binding Value}" Classes="mono" FontSize="13"
+                                                     Foreground="{StaticResource TextStrong}" />
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Expander>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
