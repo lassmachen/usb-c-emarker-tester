@@ -96,4 +96,4 @@ docs/        setup and protocol notes
 - Software (firmware, companion): [MIT](LICENSE)
 - Hardware (wiring, PCB designs in `hardware/`): [CERN-OHL-P-2.0](hardware/LICENSE)
 
-Made by [LASSMACHEN Solutions](https://lassmachen.org) · featured on Hugos Techlab.
+Made by [LASSMACHEN Studios](https://lassmachen.org) · featured on Hugos Techlab.
